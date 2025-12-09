@@ -23,7 +23,7 @@ import {
 
    //Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDeFyrhQmiKX3CPLgKO-pkJxaQNjKBq5vg",
+  apiKey: "AIzaSyA5NkwdTASaEE0M6IL52RmEUKM9t-zmjhE",
   authDomain: "ai-time-tracking-dashboa-45174.firebaseapp.com",
   databaseURL: "https://ai-time-tracking-dashboa-45174-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "ai-time-tracking-dashboa-45174",

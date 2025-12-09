@@ -19,6 +19,7 @@ body {
   background-color: var(--bg);
   color: #0f172a;
   line-height: 1.6;
+  background-color: rgb(213, 228, 243);
 }
 
 a {
@@ -36,27 +37,16 @@ button {
   padding: 20px;
 }
 
+/* ---------------- TOPBAR (works for BOTH pages) ---------------- */
+
 .topbar {
+  width: 100%;
+  background: var(--card);
+  border-bottom: 1px solid #e6e9ef;
+  padding: 12px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
-  background: var(--card);
-  border-bottom: 1px solid #e6e9ef;
-}
-
-.topbar-nav a.button {
-  margin-left: 10px;
-  padding: 6px 12px;
-  font-size: 0.9rem;
-  background-color: var(--accent);
-  color: #fff;
-  border-radius: 6px;
-  transition: 0.2s;
-}
-
-.topbar-nav a.button:hover {
-  background-color: #5a4edc;
 }
 
 .logo {
@@ -65,12 +55,25 @@ button {
   color: var(--accent);
 }
 
-nav a {
-  margin-left: 20px;
-  font-weight: 500;
-  color: var(--muted);
+.topbar-nav {
+  display: flex;
+  gap: 10px;
 }
 
+.topbar-nav .button {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  background-color: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.topbar-nav .button:hover {
+  background-color: #5a4edc;
+}
+
+/* Dashboard right section */
 .header-right {
   display: flex;
   align-items: center;
@@ -80,6 +83,8 @@ nav a {
 .header-right span {
   color: var(--muted);
 }
+
+/* ---------------- BUTTONS ---------------- */
 
 .button {
   display: inline-block;
@@ -101,10 +106,6 @@ nav a {
   font-size: 0.9rem;
 }
 
-.button.full {
-  width: 100%;
-}
-
 .button.secondary {
   background-color: #e0e0e0;
   color: #0f172a;
@@ -113,6 +114,12 @@ nav a {
 .button.secondary:hover {
   background-color: #d0d0d0;
 }
+
+.button.full {
+  width: 100%;
+}
+
+/* ---------------- HERO SECTION ---------------- */
 
 .hero {
   display: flex;
@@ -148,18 +155,7 @@ nav a {
   color: var(--muted);
 }
 
-.hero-right {
-  flex: 1;
-  min-width: 280px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-img {
-  max-width: 100%;
-  height: auto;
-}
+/* ---------------- FOOTER ---------------- */
 
 .footer {
   padding: 20px;
@@ -169,64 +165,8 @@ nav a {
   border-top: 1px solid #e6e9ef;
 }
 
-.auth-page {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 80vh;
-}
+/* ---------------- DASHBOARD ---------------- */
 
-.auth-card {
-  background: var(--card);
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-  max-width: 400px;
-  width: 100%;
-  text-align: center;
-}
-
-.auth-card h2 {
-  margin-bottom: 10px;
-}
-
-.auth-card p {
-  margin-bottom: 20px;
-  color: var(--muted);
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.form-inline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-input, select {
-  padding: 8px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 1rem;
-  flex: 1;
-}
-
-input[type="number"] {
-  max-width: 100px;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.hidden {
-  display: none;
-}
 .app-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -247,17 +187,10 @@ input[type="number"] {
   align-items: center;
   margin-top: 10px;
   padding: 6px 0;
-  border-bottom: 1px solid #e6e9ef;
+  border-bottom: 3px solid #0c0d0e;
 }
 
-.activity-info strong {
-  font-weight: 600;
-}
-
-.activity-info .muted {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
+/* Summary Cards */
 
 .summary-cards {
   display: flex;
@@ -274,12 +207,15 @@ input[type="number"] {
   text-align: center;
 }
 
+/* Charts */
 .charts canvas {
   width: 100% !important;
   max-width: 100%;
   height: auto !important;
   margin-bottom: 20px;
 }
+
+/* ---------------- RESPONSIVE ---------------- */
 
 @media (max-width: 900px) {
   .app-grid {
@@ -290,8 +226,10 @@ input[type="number"] {
     flex-direction: column-reverse;
   }
 
-  nav a {
-    margin-left: 10px;
+  .topbar {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
   }
 
   .header-right {
