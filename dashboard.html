@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard • AI Time Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1 class="logo">AI Time Tracker</h1>
+      <div class="header-right">
+        <span id="userEmail" class="muted"></span>
+        <button id="logoutBtn" class="button small">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-grid">
+    <!-- Left column: Logging -->
+    <section class="card">
+      <h3>Log Activities</h3>
+
+      <label for="selectedDate">Select date</label>
+      <input type="date" id="selectedDate" />
+
+      <div id="remainingBox" class="muted">You have 1440 minutes</div>
+
+      <form id="activityForm" class="form-inline">
+        <input id="activityName" placeholder="Activity name (e.g., Study)" required />
+        <select id="activityCategory">
+          <option value="work">Work</option>
+          <option value="study">Study</option>
+          <option value="sleep">Sleep</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="exercise">Exercise</option>
+          <option value="other">Other</option>
+        </select>
+        <input id="activityDuration" type="number" min="1" placeholder="Minutes" required />
+        <button id="addActivity" class="button">Add</button>
+      </form>
+
+      <div id="activitiesList" class="mt-4"></div>
+
+      <div class="mt-4">
+        <button id="analyseBtn" class="button full" disabled>Analyse Day</button>
+      </div>
+    </section>
+
+    <!-- Right column: dashboard / charts -->
+    <section class="card" id="dashboardSection">
+      <h3>Analytics</h3>
+
+      <label for="dashDate">Dashboard date</label>
+      <input type="date" id="dashDate" />
+
+      <div id="noData" class="no-data hidden">
+        <div class="no-data-ill">📭</div>
+        <h4>No data available</h4>
+        <p>Start logging your day to see analytics here.</p>
+        <button id="goLog" class="button">Start Logging Your Day</button>
+      </div>
+
+      <div id="analytics" class="hidden">
+        <div class="summary-cards">
+          <div class="summary-card">
+            <h5>Total Time</h5>
+            <div id="summaryTotal">0h 0m</div>
+          </div>
+          <div class="summary-card">
+            <h5>Activities</h5>
+            <div id="summaryCount">0</div>
+          </div>
+          <div class="summary-card">
+            <h5>Top Category</h5>
+            <div id="summaryTop">-</div>
+          </div>
+        </div>
+
+        <div class="charts">
+          <canvas id="pieChart" width="400" height="200"></canvas>
+          <canvas id="barChart" width="400" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="dashboard.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

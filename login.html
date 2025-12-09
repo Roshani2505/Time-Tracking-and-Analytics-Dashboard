@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login • AI Time Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="auth-page container">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p>Login to manage your daily time logs.</p>
+
+      <div class="auth-actions">
+        <button id="googleSignIn" class="button full">Sign in with Google</button>
+      </div>
+
+      <hr />
+
+      <form id="emailForm" class="form">
+        <input id="email" type="email" placeholder="Email" required />
+        <input id="password" type="password" placeholder="Password" required />
+        <button id="emailSignIn" class="button full">Sign in with Email</button>
+        <p class="muted">Don't have an account? <a id="signupLink" href="#">Sign up</a></p>
+      </form>
+
+      <form id="signupForm" class="form hidden">
+        <input id="su_email" type="email" placeholder="Email" required />
+        <input id="su_password" type="password" placeholder="Password (≥6 chars)" required />
+        <button id="emailSignUp" class="button full">Create account</button>
+        <p class="muted">Already have an account? <a id="signinLink" href="#">Sign in</a></p>
+      </form>
+
+      <p id="authMsg" class="muted"></p>
+    </div>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
